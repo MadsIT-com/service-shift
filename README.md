@@ -12,7 +12,7 @@ ServiceShift is a thin wrapper around Debian's `systemctl`. It does not replace
 systemd, install a service manager, create service files, or maintain its own
 service database.
 
-**Current private preview: 0.1.0**
+**Current private preview: 0.1.1**
 
 ## Behavior
 

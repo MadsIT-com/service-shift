@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 - 2026-07-28
+
+- Keep background jobs alive until their Qt worker thread has completely
+  finished, preventing delayed startup or shutdown crashes.
+
 ## 0.1.0 - 2026-07-27
 
 - Added a native Qt 6/KDE service overview for system and user scopes.

@@ -12,7 +12,7 @@ import subprocess
 import sys
 from typing import Callable
 
-from PyQt6.QtCore import QThread, QTimer, Qt, pyqtSignal
+from PyQt6.QtCore import QThread, QTimer, Qt
 from PyQt6.QtGui import QCloseEvent, QIcon
 from PyQt6.QtWidgets import (
     QApplication,
@@ -35,7 +35,7 @@ from PyQt6.QtWidgets import (
 
 
 TITLE = "ServiceShift"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 SYSTEMCTL = "/usr/bin/systemctl"
 UNIT_PATTERN = re.compile(r"[A-Za-z0-9_.:@-]+\.service")
 SCOPES = ("system", "user")
@@ -217,21 +217,18 @@ def perform_action(scope: str, unit_name: str, action: str) -> str:
 
 
 class BackgroundJob(QThread):
-    succeeded = pyqtSignal(object)
-    failed = pyqtSignal(str)
-
     def __init__(self, function: Callable[..., object], *arguments: object) -> None:
         super().__init__()
         self.function = function
         self.arguments = arguments
+        self.result: object | None = None
+        self.error = ""
 
     def run(self) -> None:
         try:
-            result = self.function(*self.arguments)
+            self.result = self.function(*self.arguments)
         except Exception as exc:  # Keep worker failures inside the UI boundary.
-            self.failed.emit(str(exc))
-        else:
-            self.succeeded.emit(result)
+            self.error = str(exc)
 
 
 class ServiceWindow(QMainWindow):
@@ -400,18 +397,16 @@ class ServiceWindow(QMainWindow):
         job = BackgroundJob(function, *arguments)
         self.job = job
 
-        def succeeded(result: object) -> None:
+        def finished() -> None:
             self.job = None
-            on_success(result)
+            if job.error:
+                self.clear_busy("The operation did not complete")
+                QMessageBox.critical(self, TITLE, job.error)
+            else:
+                on_success(job.result)
+            job.deleteLater()
 
-        def failed(message_text: str) -> None:
-            self.job = None
-            self.clear_busy("The operation did not complete")
-            QMessageBox.critical(self, TITLE, message_text)
-
-        job.succeeded.connect(succeeded)
-        job.failed.connect(failed)
-        job.finished.connect(job.deleteLater)
+        job.finished.connect(finished)
         job.start()
 
     def refresh(self) -> None:
