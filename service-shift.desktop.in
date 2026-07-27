@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=ServiceShift
+GenericName=Systemd Service Manager
+Comment=Manage Debian services through a familiar, focused KDE interface
+Exec=@SERVICE_SHIFT_EXEC@
+Icon=preferences-system-services
+Terminal=false
+Categories=System;Monitor;
+Keywords=systemd;service;services;daemon;services.msc;admin;
+StartupNotify=true
+StartupWMClass=service-shift
+NoDisplay=false
