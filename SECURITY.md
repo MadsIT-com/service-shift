@@ -2,10 +2,9 @@
 
 ## Reporting a vulnerability
 
-While this repository is private, report suspected vulnerabilities directly to
-the repository owner. Do not place credentials, private service data, or
-machine-specific logs in an issue. Private vulnerability reporting will be
-enabled before the repository becomes public.
+Use GitHub's private vulnerability reporting for suspected security issues.
+Do not place credentials, private service data, or machine-specific logs in a
+public issue.
 
 ## Security model
 
@@ -39,5 +38,5 @@ scope, selection, service data, and action status.
   of the same service metadata directly.
 - Service descriptions and errors originate in systemd and installed unit
   files. They are displayed as text and never interpreted as commands.
-- This preview does not edit unit files, create drop-ins, reload the systemd
+- ServiceShift does not edit unit files, create drop-ins, reload the systemd
   manager, or run arbitrary commands.

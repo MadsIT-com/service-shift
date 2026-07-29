@@ -1,7 +1,7 @@
 # Contributing
 
-ServiceShift is intentionally small. During private testing, keep changes
-focused on a dependable services.msc-style landing point for Debian systemd.
+ServiceShift is intentionally small. Keep changes focused on a dependable
+services.msc-style landing point for Debian systemd.
 
 Before submitting a change:
 
@@ -14,4 +14,4 @@ Before submitting a change:
 6. Keep systemctl actions allowlisted, shell-free, and subject to PolicyKit.
 
 Systemd must remain the service engine. New privilege-elevation or service-file
-editing code is outside the private preview's scope.
+editing code is outside the current scope.

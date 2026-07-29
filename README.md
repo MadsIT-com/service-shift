@@ -12,7 +12,7 @@ ServiceShift is a thin wrapper around Debian's `systemctl`. It does not replace
 systemd, install a service manager, create service files, or maintain its own
 service database.
 
-**Current private preview: 0.1.1**
+**Current release: 0.1.1**
 
 ## Behavior
 
@@ -26,7 +26,7 @@ service database.
   requires it. ServiceShift never asks for or handles an administrator password.
 - Saves no service inventory, search history, selected unit, or action history.
 
-The first preview intentionally manages existing services only. Editing or
+The current release intentionally manages existing services only. Editing or
 creating unit files belongs in a later design that can explain ownership,
 drop-ins, daemon reloads, and rollback honestly.
 
